@@ -125,7 +125,6 @@ homePage:
     merch:
       status: visible
       heading: { title: MERCH }
-      intro: Official OG Blacman merchandise.
       emptyState:
         statusLabel: OG Blacman goods
         availability: Drop 001 — in development
@@ -137,7 +136,21 @@ homePage:
           section: newsletter
           label: GET DROP ALERTS
           ariaLabel: Sign up for OG Blacman merch drop alerts
-      items: []
+      items:
+        - _key: family-pack-collectible
+          title: Family Pack
+          availability: available
+          image: { asset: familyPackMerch, alt: Red handcrafted Family Pack collectible with white lettering }
+          highlights:
+            - Limited edition handcrafted collectible, 1 of only 20 pieces
+            - Each item is individually numbered for authenticity
+            - Includes a 5-song EP enhancing the collectible value
+            - Compact size of 5 inches ideal for display
+            - Suitable for ages 5 and older
+          productLink:
+            type: external
+            label: SHOP FAMILY PACK
+            url: https://www.tiktok.com/view/product/1732262557285716119
       mobileBackground: merchMobile
     newsletter:
       status: visible

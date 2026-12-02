@@ -214,7 +214,6 @@ export function validateContent(content) {
   string(booking.mobileBackground, 'homePage.sections.booking.mobileBackground')
 
   const merch = sections.merch
-  string(merch.intro, 'homePage.sections.merch.intro')
   emptyState(merch.emptyState, 'homePage.sections.merch.emptyState')
   const merchItems = array(merch.items, 'homePage.sections.merch.items')
   uniqueKeys(merchItems, 'homePage.sections.merch.items')
@@ -222,6 +221,7 @@ export function validateContent(content) {
     const path = `homePage.sections.merch.items[${index}]`
     string(item.title, `${path}.title`)
     optionalString(item.price, `${path}.price`)
+    if (item.highlights !== undefined) array(item.highlights, `${path}.highlights`).forEach((highlight, i) => string(highlight, `${path}.highlights[${i}]`))
     enumeration(item.availability, ['available', 'comingSoon', 'soldOut'], `${path}.availability`)
     imageReference(item.image, `${path}.image`)
     sectionLink(item.productLink, `${path}.productLink`, { optional: true })

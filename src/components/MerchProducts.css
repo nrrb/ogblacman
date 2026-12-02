@@ -1,0 +1,82 @@
+.merch-section {
+  padding: clamp(56px, 8vw, 112px) 32px;
+}
+
+.merch-section .display-heading {
+  margin: 0 auto clamp(20px, 4vw, 56px);
+}
+
+.merch-products {
+  display: grid;
+  gap: 40px;
+  width: min(100%, 760px);
+  margin-inline: auto;
+}
+
+.merch-product {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  color: var(--color-body-text);
+}
+
+.merch-product__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.merch-product__details {
+  font-family: Neuehaasdisplayroman, Arial, sans-serif;
+  font-size: clamp(14px, 1.3vw, 17px);
+  line-height: 1.45;
+  text-align: left;
+}
+
+.merch-product__title {
+  margin: 0;
+  font-family: "Tajamuka Script", Arial, sans-serif;
+  font-size: clamp(40px, 5.5vw, 72px);
+  font-weight: 400;
+  line-height: .95;
+}
+
+.merch-product__price {
+  margin: 8px 0 0;
+}
+
+.merch-product__highlights {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0 0;
+  padding-inline-start: 1.1em;
+  list-style: disc;
+}
+
+.merch-product__highlights li::marker {
+  color: var(--color-gold-1);
+}
+
+.site--mobile .mobile-slide__content--merch {
+  gap: 20px;
+  padding-inline: 24px;
+}
+
+.site--mobile .mobile-slide__content--merch .display-heading {
+  margin-bottom: 0;
+}
+
+.site--mobile .merch-products {
+  max-width: 360px;
+}
+
+.site--mobile .merch-product {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 16px;
+}
+
+.site--mobile .merch-product__image {
+  max-width: 220px;
+}

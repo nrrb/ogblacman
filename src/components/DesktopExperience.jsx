@@ -2,7 +2,7 @@ import BackgroundVideo from './BackgroundVideo.jsx'
 import ClientList from './ClientList.jsx'
 import FamilyPackRelease from './FamilyPackRelease.jsx'
 import KitSignup from './KitSignup.jsx'
-import LogoCarousel from './LogoCarousel.jsx'
+import MerchProducts from './MerchProducts.jsx'
 import ManagerCard from './ManagerCard.jsx'
 import MerchEmptyState from './MerchEmptyState.jsx'
 import ResponsiveImage from './ResponsiveImage.jsx'
@@ -10,7 +10,6 @@ import SectionHeading from './SectionHeading.jsx'
 import ShowEmptyState from './ShowEmptyState.jsx'
 import SiteFooter from './SiteFooter.jsx'
 import SocialLinks from './SocialLinks.jsx'
-import TextCta from './TextCta.jsx'
 import TopPickRelease from './TopPickRelease.jsx'
 import { HOME_SECTION_IDS, isSectionVisible } from '../content/sectionVisibility.js'
 
@@ -100,31 +99,15 @@ export default function DesktopExperience({ content }) {
         )}
 
         {isSectionVisible(merch) && (
-          <div id={HOME_SECTION_IDS.merch} className="section section--content">
-            <div className="split-layout split-layout--studios">
-              <div className="split-layout__content">
-                <div className="content-block">
-                  <SectionHeading
-                    heading={merch.heading}
-                    wrapperClass="display-heading--feature"
-                    titleClass="heading-title--feature"
-                  />
-                  {merch.items.length === 0 ? (
-                    <MerchEmptyState content={merch.emptyState} />
-                  ) : (
-                    <>
-                      <p className="body-copy body-copy--studios">{merch.intro}</p>
-                      <TextCta
-                        cta={merch.emptyState.cta}
-                        arrow={presentation.sharedImages.ctaArrow}
-                        wrapperClass="text-cta--inline"
-                      />
-                    </>
-                  )}
-                </div>
-              </div>
-            </div>
-            {merch.items.length > 0 && <LogoCarousel items={merch.items} />}
+          <div id={HOME_SECTION_IDS.merch} className="section merch-section">
+            <SectionHeading
+              heading={merch.heading}
+              wrapperClass="display-heading--feature"
+              titleClass="heading-title--feature"
+            />
+            {merch.items.length === 0
+              ? <MerchEmptyState content={merch.emptyState} />
+              : <MerchProducts items={merch.items} />}
           </div>
         )}
 

@@ -66,7 +66,7 @@ if (interactionPrompt.firstLine !== 'pick' || interactionPrompt.arrow !== '<-'
 }
 
 if (sections.shows.items.length !== 0) throw new Error('Shows should not include placeholder events')
-if (sections.merch.items.length !== 0) throw new Error('Merch should not include placeholder products')
+if (!sections.merch.items.some(item => item._key === 'family-pack-collectible' && item.highlights?.length === 5 && item.productLink?.url === 'https://www.tiktok.com/view/product/1732262557285716119')) throw new Error('Family Pack merch details are missing')
 if (sections.newsletter.form !== undefined) throw new Error('Unused legacy newsletter form schema must be removed')
 if (!sections.newsletter.formCopy.successMessage) throw new Error('Newsletter editorial feedback copy is missing')
 if (!sections.newsletter.formCopy.submittingLabel) throw new Error('Newsletter submitting copy is missing')
@@ -107,7 +107,7 @@ if (familyPackImage.pathname !== '/assets/family_pack_cover_art.jpg'
 if (hydrated.siteSettings.integrations.kit.embedUrl !== 'https://og-blacman.kit.com/bb5435c1d3/index.js') {
   throw new Error('The public Kit identifier must hydrate through the trusted application host')
 }
-if (new URL(hydrated.homePage.sections.merch.items[0].image.src, 'https://example.test').pathname !== '/assets/telephone-cover.png') {
+if (new URL(hydrated.homePage.sections.merch.items.find(item => item._key === 'content-test-product').image.src, 'https://example.test').pathname !== '/assets/telephone-cover.png') {
   throw new Error('Semantic image references must hydrate to runtime assets')
 }
 if (hydrated.siteSettings.socialLinks.some((link) => !link.icon?.src)) throw new Error('Social platform icons must hydrate from application configuration')

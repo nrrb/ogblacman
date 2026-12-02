@@ -8,6 +8,30 @@ const browser = await chromium.launch({
 const page = await browser.newPage({ viewport: { width: 600, height: 844 } })
 const errors = []
 
+async function checkMerch(stacked) {
+  const merch = page.locator('#merch')
+  const product = merch.getByRole('heading', { name: 'Family Pack', exact: true })
+  const link = merch.getByRole('link', { name: 'SHOP FAMILY PACK' })
+  await merch.scrollIntoViewIfNeeded()
+  if (!(await product.isVisible())) throw new Error('Family Pack merch is missing')
+  if (await link.getAttribute('href') !== 'https://www.tiktok.com/view/product/1732262557285716119') {
+    throw new Error('Family Pack purchase link is incorrect')
+  }
+  if (await merch.getByText('Official OG Blacman merchandise.', { exact: true }).count()
+    || await merch.locator('a[href="#mailing-list"]').count()) {
+    throw new Error('The merch listing should omit the intro and drop-alert link')
+  }
+  const image = merch.getByRole('img', { name: /Red handcrafted Family Pack collectible/ })
+  await image.evaluate((element) => element.decode())
+  const imageBox = await image.boundingBox()
+  const productBox = await product.boundingBox()
+  if (!imageBox || !productBox || (stacked
+    ? productBox.y < imageBox.y + imageBox.height
+    : productBox.x < imageBox.x + imageBox.width)) {
+    throw new Error('Family Pack merch details are misaligned with the product image')
+  }
+}
+
 async function checkFamilyPack(stacked) {
   const section = page.locator('#family-pack')
   await section.scrollIntoViewIfNeeded()
@@ -321,9 +345,7 @@ const merchSlide = page.locator('#merch')
 if (continuous) await merchSlide.scrollIntoViewIfNeeded()
 else await dots.nth(merchSlideIndex).click()
 await page.waitForTimeout(350)
-if (await merchSlide.locator('.logo-marquee').count() !== 0) throw new Error('An empty merch carousel should not render')
-if (!(await merchSlide.locator('.merch-empty').isVisible())) throw new Error('Merch coming-soon treatment is missing')
-if (await merchSlide.locator('.merch-empty__cta').getAttribute('href') !== '#mailing-list') throw new Error('Merch alerts CTA should link to the mailing list')
+await checkMerch(true)
 
 const newsletterSlideIndex = expectedSlideIds.indexOf('mailing-list')
 const newsletterSlide = page.locator('#mailing-list')
@@ -347,6 +369,7 @@ if (new URL(page.url()).origin !== new URL(url).origin) throw new Error('Kit for
 await page.setViewportSize({ width: 900, height: 844 })
 await page.locator('.site--desktop').waitFor({ state: 'visible' })
 await checkFamilyPack(false)
+await checkMerch(false)
 if (!(await page.locator('#family-pack').evaluate(section => Boolean(section.nextElementSibling?.querySelector('#featured-release'))))) {
   throw new Error('Family Pack must sit immediately above the section containing Telephone')
 }

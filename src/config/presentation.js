@@ -56,6 +56,7 @@ export const presentation = Object.freeze({
     ),
   },
   images: {
+    familyPackMerch: { src: '/assets/family-pack-merch.webp?v=1' },
     familyPackCover: {
       src: versioned('/assets/family_pack_cover_art.jpg', assetVersions.familyPack),
     },
