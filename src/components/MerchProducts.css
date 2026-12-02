@@ -15,6 +15,12 @@
   width: min(100%, 900px);
 }
 
+/* The legacy clearfix creates grid items in the desktop product layout. */
+.merch-section :is(.merch-products, .merch-product, .merch-product__highlights)::before,
+.merch-section :is(.merch-products, .merch-product, .merch-product__highlights)::after {
+  content: none;
+}
+
 .merch-section .merch-product__image {
   justify-self: end;
   max-width: 410px;
