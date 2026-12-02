@@ -1,9 +1,33 @@
 .merch-section {
-  padding: clamp(56px, 8vw, 112px) 32px;
+  padding: clamp(32px, 5vw, 72px) clamp(32px, 7vw, 112px) clamp(64px, 8vw, 112px);
 }
 
 .merch-section .display-heading {
-  margin: 0 auto clamp(20px, 4vw, 56px);
+  margin: 0 auto clamp(24px, 4vw, 48px);
+}
+
+.merch-section .display-heading__title.outlined-heading {
+  margin: 0;
+  font-size: clamp(80px, 10vw, 144px);
+}
+
+.merch-section .merch-products {
+  width: min(100%, 900px);
+}
+
+.merch-section .merch-product__image {
+  justify-self: end;
+  max-width: 410px;
+}
+
+.merch-section .merch-product__details {
+  max-width: 360px;
+}
+
+.merch-section .merch-product__details .release-spotlight__cta {
+  min-height: 44px;
+  margin-top: 22px;
+  font-size: 14px;
 }
 
 .merch-products {

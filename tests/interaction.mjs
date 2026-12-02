@@ -30,6 +30,14 @@ async function checkMerch(stacked) {
     : productBox.x < imageBox.x + imageBox.width)) {
     throw new Error('Family Pack merch details are misaligned with the product image')
   }
+  if (!stacked) {
+    const heading = await merch.getByRole('heading', { name: 'MERCH', exact: true }).boundingBox()
+    const shopLink = await link.boundingBox()
+    if (!heading || imageBox.y - (heading.y + heading.height) < 20) {
+      throw new Error('Desktop merch heading needs space above the product')
+    }
+    if (!shopLink || shopLink.height < 44) throw new Error('Desktop merch shop link is too small')
+  }
 }
 
 async function checkFamilyPack(stacked) {
