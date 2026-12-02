@@ -21,6 +21,11 @@ async function checkMerch(stacked) {
     || await merch.locator('a[href="#mailing-list"]').count()) {
     throw new Error('The merch listing should omit the intro and drop-alert link')
   }
+  const highlights = merch.locator('.merch-product__highlights > li')
+  const markersAligned = await highlights.evaluateAll((items) => items.every((item) =>
+    getComputedStyle(item).listStyleType === 'disc'
+    && getComputedStyle(item, '::before').content === 'none'))
+  if (!markersAligned) throw new Error('Merch bullets should align with the first line of text')
   const image = merch.getByRole('img', { name: /Red handcrafted Family Pack collectible/ })
   await image.evaluate((element) => element.decode())
   const imageBox = await image.boundingBox()

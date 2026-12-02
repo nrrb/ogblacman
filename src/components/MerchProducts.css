@@ -16,8 +16,8 @@
 }
 
 /* The legacy clearfix creates grid items in the desktop product layout. */
-.merch-section :is(.merch-products, .merch-product, .merch-product__highlights)::before,
-.merch-section :is(.merch-products, .merch-product, .merch-product__highlights)::after {
+.merch-section :is(.merch-products, .merch-product)::before,
+.merch-section :is(.merch-products, .merch-product)::after {
   content: none;
 }
 
@@ -82,6 +82,14 @@
   margin: 12px 0 0;
   padding-inline-start: 1.1em;
   list-style: disc;
+}
+
+/* Keep the native marker on the first line of each highlight. */
+.merch-product__highlights::before,
+.merch-product__highlights::after,
+.merch-product__highlights > li::before,
+.merch-product__highlights > li::after {
+  content: none;
 }
 
 .merch-product__highlights li::marker {
